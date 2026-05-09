@@ -1,0 +1,1214 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panduan Penggunaan — Puri Safana Cikeas</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Lora:ital,wght@0,400;0,600;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ───────────────────────────────────────────
+     VARIABEL & RESET
+  ─────────────────────────────────────────── */
+      :root {
+        --biru-tua: #1a3c6e;
+        --biru: #2563eb;
+        --biru-muda: #3b82f6;
+        --biru-latar: #eff6ff;
+        --biru-border: #bfdbfe;
+        --hijau: #059669;
+        --hijau-latar: #f0fdf4;
+        --hijau-border: #86efac;
+        --kuning: #d97706;
+        --kuning-latar: #fffbeb;
+        --kuning-border: #fde68a;
+        --merah-latar: #fff1f2;
+        --merah-border: #fecdd3;
+        --ungu: #7c3aed;
+        --ungu-latar: #f5f3ff;
+        --ungu-border: #c4b5fd;
+        --abu-tua: #1f2937;
+        --abu: #374151;
+        --abu-muda: #6b7280;
+        --abu-latar: #f9fafb;
+        --garis: #e5e7eb;
+        --putih: #ffffff;
+        --radius: 10px;
+        --shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 4px 16px rgba(0, 0, 0, 0.04);
+        --shadow-lg: 0 8px 32px rgba(26, 60, 110, 0.12);
+      }
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        font-family: "Plus Jakarta Sans", sans-serif;
+        background: #f0f4f8;
+        color: var(--abu);
+        font-size: 15px;
+        line-height: 1.65;
+      }
+      /* ───────────────────────────────────────────
+     LAYOUT
+  ─────────────────────────────────────────── */
+      .wrapper {
+        display: flex;
+        min-height: 100vh;
+      }
+      /* ───────────────────────────────────────────
+     SIDEBAR
+  ─────────────────────────────────────────── */
+      .sidebar {
+        width: 270px;
+        flex-shrink: 0;
+        background: var(--biru-tua);
+        position: sticky;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.3s;
+      }
+      .sidebar-brand {
+        padding: 28px 24px 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .brand-logo {
+        width: 44px;
+        height: 44px;
+        background: var(--biru);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 14px;
+        color: #fff;
+        margin-bottom: 12px;
+        letter-spacing: 0.5px;
+      }
+      .brand-name {
+        font-size: 13px;
+        font-weight: 700;
+        color: #fff;
+        line-height: 1.4;
+      }
+      .brand-sub {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.5);
+        margin-top: 2px;
+      }
+      .sidebar-nav {
+        padding: 16px 12px;
+        flex: 1;
+      }
+      .nav-label {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 1.2px;
+        color: rgba(255, 255, 255, 0.35);
+        text-transform: uppercase;
+        padding: 4px 12px 8px;
+        margin-top: 8px;
+      }
+      .nav-group {
+        margin-bottom: 4px;
+      }
+      .nav-group-btn {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        text-align: left;
+        padding: 9px 12px;
+        border-radius: 8px;
+        border: none;
+        background: none;
+        cursor: pointer;
+        color: rgba(255, 255, 255, 0.75);
+        font-family: inherit;
+        font-size: 13.5px;
+        font-weight: 600;
+        transition:
+          background 0.18s,
+          color 0.18s;
+      }
+      .nav-group-btn:hover {
+        background: rgba(255, 255, 255, 0.08);
+        color: #fff;
+      }
+      .nav-group-btn.active {
+        background: var(--biru);
+        color: #fff;
+      }
+      .nav-group-btn .icon {
+        width: 28px;
+        height: 28px;
+        border-radius: 7px;
+        background: rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 14px;
+        flex-shrink: 0;
+      }
+      .nav-group-btn.active .icon {
+        background: rgba(255, 255, 255, 0.2);
+      }
+      .nav-sub {
+        padding-left: 50px;
+        display: none;
+        flex-direction: column;
+        gap: 2px;
+        padding-bottom: 4px;
+      }
+      .nav-sub.open {
+        display: flex;
+      }
+      .nav-sub a {
+        font-size: 12.5px;
+        color: rgba(255, 255, 255, 0.55);
+        text-decoration: none;
+        padding: 5px 10px;
+        border-radius: 6px;
+        transition:
+          background 0.15s,
+          color 0.15s;
+      }
+      .nav-sub a:hover {
+        background: rgba(255, 255, 255, 0.07);
+        color: rgba(255, 255, 255, 0.9);
+      }
+      .nav-sub a.active-sub {
+        color: #93c5fd;
+        font-weight: 600;
+      }
+      .sidebar-footer {
+        padding: 16px 24px;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.3);
+      }
+      /* ───────────────────────────────────────────
+     KONTEN UTAMA
+  ─────────────────────────────────────────── */
+      .main {
+        flex: 1;
+        min-width: 0;
+        padding: 0 0 60px;
+      }
+      /* ── HERO / COVER ── */
+      .hero {
+        background: linear-gradient(
+          135deg,
+          var(--biru-tua) 0%,
+          #1e4a8a 60%,
+          #163870 100%
+        );
+        padding: 64px 56px;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            circle at 80% 20%,
+            rgba(37, 99, 235, 0.4) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            circle at 10% 90%,
+            rgba(15, 45, 94, 0.6) 0%,
+            transparent 50%
+          );
+      }
+      .hero-content {
+        position: relative;
+        z-index: 1;
+      }
+      .hero-badge {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 100px;
+        padding: 4px 14px;
+        font-size: 11.5px;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.8);
+        letter-spacing: 0.5px;
+        margin-bottom: 20px;
+      }
+      .hero h1 {
+        font-family: "Lora", serif;
+        font-size: 38px;
+        font-weight: 600;
+        color: #fff;
+        line-height: 1.25;
+        margin-bottom: 12px;
+      }
+      .hero h1 span {
+        color: #93c5fd;
+      }
+      .hero-sub {
+        font-size: 15px;
+        color: rgba(255, 255, 255, 0.65);
+        max-width: 500px;
+        line-height: 1.6;
+        margin-bottom: 32px;
+      }
+      .hero-stats {
+        display: flex;
+        gap: 32px;
+        flex-wrap: wrap;
+      }
+      .hero-stat {
+        display: flex;
+        flex-direction: column;
+      }
+      .hero-stat-num {
+        font-size: 24px;
+        font-weight: 800;
+        color: #fff;
+      }
+      .hero-stat-label {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.5);
+        letter-spacing: 0.5px;
+      }
+      /* ── BREADCRUMB / TOP BAR ── */
+      .topbar {
+        background: var(--putih);
+        border-bottom: 1px solid var(--garis);
+        padding: 12px 40px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 12px;
+        color: var(--abu-muda);
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        box-shadow: 0 1px 0 var(--garis);
+      }
+      .topbar .crumb-active {
+        color: var(--abu-tua);
+        font-weight: 600;
+      }
+      .topbar .sep {
+        color: var(--garis);
+      }
+      /* ── SECTION ── */
+      .section {
+        padding: 48px 56px 0;
+      }
+      .section-header {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+        margin-bottom: 28px;
+      }
+      .section-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+        flex-shrink: 0;
+      }
+      .section-icon.biru {
+        background: var(--biru-latar);
+      }
+      .section-icon.hijau {
+        background: var(--hijau-latar);
+      }
+      .section-icon.ungu {
+        background: var(--ungu-latar);
+      }
+      .section-icon.kuning {
+        background: var(--kuning-latar);
+      }
+      .section-icon.abu {
+        background: var(--garis);
+      }
+      .section-title {
+        font-size: 22px;
+        font-weight: 800;
+        color: var(--abu-tua);
+        margin-bottom: 4px;
+        line-height: 1.3;
+      }
+      .section-desc {
+        font-size: 13.5px;
+        color: var(--abu-muda);
+        line-height: 1.6;
+        max-width: 600px;
+      }
+      /* ── SUBMENU ── */
+      .submenu-block {
+        margin-bottom: 36px;
+      }
+      .submenu-label {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--abu-tua);
+        margin-bottom: 14px;
+      }
+      .submenu-label::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--garis);
+      }
+      .submenu-num {
+        width: 24px;
+        height: 24px;
+        border-radius: 6px;
+        background: var(--biru);
+        color: #fff;
+        font-size: 11px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+      }
+      .submenu-num.hijau {
+        background: var(--hijau);
+      }
+      .submenu-num.ungu {
+        background: var(--ungu);
+      }
+      .submenu-num.kuning {
+        background: var(--kuning);
+      }
+      /* ── KARTU FITUR ── */
+      .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 12px;
+      }
+      .cards-grid.single {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        background: var(--putih);
+        border: 1px solid var(--garis);
+        border-radius: var(--radius);
+        padding: 16px 18px;
+        display: flex;
+        gap: 14px;
+        align-items: flex-start;
+        box-shadow: var(--shadow);
+        transition:
+          box-shadow 0.2s,
+          border-color 0.2s,
+          transform 0.15s;
+      }
+      .card:hover {
+        box-shadow: var(--shadow-lg);
+        border-color: var(--biru-border);
+        transform: translateY(-1px);
+      }
+      .card.hijau:hover {
+        border-color: var(--hijau-border);
+      }
+      .card.ungu:hover {
+        border-color: var(--ungu-border);
+      }
+      .card.kuning:hover {
+        border-color: var(--kuning-border);
+      }
+      .card.merah:hover {
+        border-color: var(--merah-border);
+      }
+      .card-dot {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--biru);
+        margin-top: 6px;
+        flex-shrink: 0;
+      }
+      .card-dot.hijau {
+        background: var(--hijau);
+      }
+      .card-dot.ungu {
+        background: var(--ungu);
+      }
+      .card-dot.kuning {
+        background: var(--kuning);
+      }
+      .card-dot.merah {
+        background: #f87171;
+      }
+      .card-title {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--abu-tua);
+        margin-bottom: 4px;
+        line-height: 1.4;
+      }
+      .card-desc {
+        font-size: 12.5px;
+        color: var(--abu-muda);
+        line-height: 1.6;
+      }
+      /* ── DIVIDER ── */
+      .divider {
+        height: 1px;
+        background: var(--garis);
+        margin: 40px 56px 0;
+      }
+      /* ── INFO BOX ── */
+      .info-box {
+        background: var(--biru-latar);
+        border: 1px solid var(--biru-border);
+        border-radius: var(--radius);
+        padding: 14px 18px;
+        font-size: 13px;
+        color: var(--abu-tua);
+        line-height: 1.65;
+        margin-top: 4px;
+      }
+      .info-box strong {
+        color: var(--biru-tua);
+      }
+      /* ── FOOTER ── */
+      .doc-footer {
+        margin: 48px 56px 0;
+        background: var(--biru-tua);
+        border-radius: 14px;
+        padding: 28px 32px;
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      .doc-footer-icon {
+        font-size: 32px;
+        flex-shrink: 0;
+      }
+      .doc-footer-text h4 {
+        font-size: 15px;
+        font-weight: 700;
+        color: #fff;
+        margin-bottom: 4px;
+      }
+      .doc-footer-text p {
+        font-size: 12.5px;
+        color: rgba(255, 255, 255, 0.6);
+        line-height: 1.5;
+      }
+      /* ── MOBILE TOGGLE ── */
+      .mob-toggle {
+        display: none;
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: var(--biru-tua);
+        color: #fff;
+        border: none;
+        border-radius: 50%;
+        width: 48px;
+        height: 48px;
+        font-size: 20px;
+        cursor: pointer;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+        z-index: 100;
+      }
+      /* ───────────────────────────────────────────
+     PRINT
+  ─────────────────────────────────────────── */
+      @media print {
+        .sidebar,
+        .topbar,
+        .mob-toggle {
+          display: none !important;
+        }
+        .main {
+          padding: 0;
+        }
+        .section {
+          padding: 32px 40px 0;
+        }
+        .hero {
+          padding: 40px;
+        }
+      }
+      /* ───────────────────────────────────────────
+     RESPONSIVE
+  ─────────────────────────────────────────── */
+      @media (max-width: 768px) {
+        .sidebar {
+          position: fixed;
+          left: 0;
+          top: 0;
+          bottom: 0;
+          z-index: 50;
+          transform: translateX(-100%);
+        }
+        .sidebar.open {
+          transform: translateX(0);
+        }
+        .mob-toggle {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .hero {
+          padding: 36px 24px;
+        }
+        .hero h1 {
+          font-size: 26px;
+        }
+        .section {
+          padding: 32px 20px 0;
+        }
+        .divider,
+        .doc-footer {
+          margin-left: 20px;
+          margin-right: 20px;
+        }
+        .topbar {
+          padding: 10px 20px;
+        }
+        .cards-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <!-- ════════════════════════════════════════
+       SIDEBAR
+  ════════════════════════════════════════ -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+          <div class="brand-logo">PSC</div>
+          <div class="brand-name">Puri Safana Cikeas</div>
+          <div class="brand-sub">Panduan Sistem Internal</div>
+        </div>
+        <nav class="sidebar-nav">
+          <div class="nav-label">Menu Navigasi</div>
+
+          <div class="nav-group">
+            <button
+              class="nav-group-btn"
+              onclick="toggleNav(this, 'sub-dash', 'sec-dash')"
+            >
+              <span class="icon">📊</span> Dashboard
+            </button>
+            <div class="nav-sub" id="sub-dash">
+              <a href="#sec-dash">Ringkasan</a>
+            </div>
+          </div>
+
+          <div class="nav-group">
+            <button
+              class="nav-group-btn active"
+              onclick="toggleNav(this, 'sub-penjualan', 'sec-penjualan')"
+            >
+              <span class="icon">🛒</span> Penjualan
+            </button>
+            <div class="nav-sub open" id="sub-penjualan">
+              <a href="#penjualan-data" class="active-sub">Data Penjualan</a>
+              <a href="#penjualan-progress">Progress Penjualan</a>
+              <a href="#penjualan-ganti"> Ganti Kavling</a>
+              <a href="#penjualan-batal"> Batal Transaksi</a>
+            </div>
+          </div>
+
+          <div class="nav-group">
+            <button
+              class="nav-group-btn"
+              onclick="toggleNav(this, 'sub-mgmt', 'sec-mgmt')"
+            >
+              <span class="icon">⚙️</span> Management
+            </button>
+            <div class="nav-sub" id="sub-mgmt">
+              <a href="#mgmt-kavling">Kavling</a>
+              <a href="#mgmt-notaris">Notaris</a>
+              <a href="#mgmt-bank">Bank</a>
+              <a href="#mgmt-audit">Audit Log</a>
+            </div>
+          </div>
+
+          <div class="nav-group">
+            <button
+              class="nav-group-btn"
+              onclick="toggleNav(this, 'sub-customer', 'sec-customer')"
+            >
+              <span class="icon">👥</span> Customer
+            </button>
+            <div class="nav-sub" id="sub-customer">
+              <a href="#cust-sosial">Data Sosial</a>
+              <a href="#cust-adm">Administrasi</a>
+              <a href="#cust-kavling">Kavling</a>
+              <a href="#cust-bayar">Pembayaran</a>
+            </div>
+          </div>
+
+          <div class="nav-group">
+            <button
+              class="nav-group-btn"
+              onclick="toggleNav(this, 'sub-mkt', 'sec-mkt')"
+            >
+              <span class="icon">📣</span> Marketing
+            </button>
+            <div class="nav-sub" id="sub-mkt">
+              <a href="#mkt-agents">Agents</a>
+            </div>
+          </div>
+        </nav>
+      </aside>
+      <!-- ════════════════════════════════════════
+       KONTEN UTAMA
+  ════════════════════════════════════════ -->
+      <main class="main">
+        <!-- HERO -->
+        <div class="hero">
+          <div class="hero-content">
+            <div class="hero-badge">📖 Panduan Internal</div>
+            <h1>Aplikasi Web<br /><span>Puri Safana Cikeas</span></h1>
+            <p class="hero-sub">
+              Ringkasan fitur dan cara pakai setiap modul pada sistem
+              operasional.
+            </p>
+          </div>
+        </div>
+        <!-- TOPBAR -->
+        <div class="topbar" id="topbar">
+          <span>Panduan</span>
+          <span class="sep">›</span>
+          <span class="crumb-active" id="crumb">Menu Penjualan</span>
+        </div>
+
+        <!-- ════════════════════
+         0. DASHBOARD
+    ═════════════════════ -->
+        <section class="section" id="sec-dash">
+          <div class="section-header">
+            <div class="section-icon abu">📊</div>
+            <div>
+              <div class="section-title">Dashboard</div>
+              <div class="section-desc">
+                Halaman utama yang merangkum keseluruhan data operasional
+                sistem.
+              </div>
+            </div>
+          </div>
+        </section>
+        <div class="divider"></div>
+
+        <!-- ════════════════════
+         1. PENJUALAN
+    ═════════════════════ -->
+        <section class="section" id="sec-penjualan">
+          <div class="section-header">
+            <div class="section-icon biru">🛒</div>
+            <div>
+              <div class="section-title">Menu Penjualan</div>
+              <div class="section-desc">
+                Modul utama untuk mengelola proses transaksi penjualan.
+              </div>
+            </div>
+          </div>
+          <!-- 1.1 Data Penjualan -->
+          <div class="submenu-block" id="penjualan-data">
+            <div class="submenu-label">
+              <span class="submenu-num">1</span> Data Penjualan
+            </div>
+            <div class="cards-grid">
+              <div class="card">
+                <div class="card-dot"></div>
+                <div>
+                  <div class="card-title">Buat Penjualan</div>
+                  <div class="card-desc">Membuat data penjualan baru.</div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-dot"></div>
+                <div>
+                  <div class="card-title">Edit Data Penjualan</div>
+                  <div class="card-desc">
+                    Mengubah data penjualan (termasuk edit plafon ACC Bank,
+                    dll).
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-dot"></div>
+                <div>
+                  <div class="card-title">Membuat SPR</div>
+                  <div class="card-desc">
+                    Membuat dokumen Surat Pemesanan Rumah (SPR).
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-dot"></div>
+                <div>
+                  <div class="card-title">Upload Bukti Booking</div>
+                  <div class="card-desc">
+                    Mengunggah file bukti pembayaran booking fee.
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-dot"></div>
+                <div>
+                  <div class="card-title">Upload Bukti DP</div>
+                  <div class="card-desc">
+                    Mengunggah file bukti pembayaran Down Payment (DP).
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-dot"></div>
+                <div>
+                  <div class="card-title">Invoice & Kwitansi</div>
+                  <div class="card-desc">
+                    Mencetak invoice dan kwitansi untuk DP serta booking fee.
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-dot"></div>
+                <div>
+                  <div class="card-title">Isi Bank KPR</div>
+                  <div class="card-desc">
+                    Mengisi detail bank untuk keperluan KPR.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- 1.2 Progress Penjualan -->
+          <div class="submenu-block" id="penjualan-progress">
+            <div class="submenu-label">
+              <span class="submenu-num">2</span> Progress Penjualan
+            </div>
+            <div class="cards-grid">
+              <div class="card biru">
+                <div class="card-dot"></div>
+                <div>
+                  <div class="card-title">Upload Administrasi Customer</div>
+                  <div class="card-desc">
+                    Upload data KTP, NPWP, dan kelengkapan lainnya.
+                  </div>
+                </div>
+              </div>
+              <div class="card biru">
+                <div class="card-dot"></div>
+                <div>
+                  <div class="card-title">Upload SP3K</div>
+                  <div class="card-desc">Upload dokumen SP3K.</div>
+                </div>
+              </div>
+              <div class="card biru">
+                <div class="card-dot"></div>
+                <div>
+                  <div class="card-title">Upload AJB</div>
+                  <div class="card-desc">Upload dokumen AJB.</div>
+                </div>
+              </div>
+              <div class="card biru">
+                <div class="card-dot"></div>
+                <div>
+                  <div class="card-title">Upload BAST</div>
+                  <div class="card-desc">
+                    Upload BAST dan mengisi checklist BAST.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- 1.3 Ganti Kavling -->
+          <div class="submenu-block" id="penjualan-ganti">
+            <div class="submenu-label">
+              <span class="submenu-num">3</span> Ganti Kavling
+            </div>
+            <div class="cards-grid">
+              <div class="card">
+                <div class="card-dot"></div>
+                <div>
+                  <div class="card-title">Ajukan Ganti Kavling</div>
+                  <div class="card-desc">Mengajukan proses ganti kavling.</div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-dot"></div>
+                <div>
+                  <div class="card-title">History Ganti Kavling</div>
+                  <div class="card-desc">
+                    Melihat histori pengajuan ganti kavling.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- 1.4 Batal Transaksi -->
+          <div class="submenu-block" id="penjualan-batal">
+            <div class="submenu-label">
+              <span class="submenu-num">4</span> Batal Transaksi
+            </div>
+            <div class="cards-grid">
+              <div class="card">
+                <div class="card-dot"></div>
+                <div>
+                  <div class="card-title">Persetujuan Batal Transaksi</div>
+                  <div class="card-desc">
+                    Memproses persetujuan pembatalan transaksi.
+                  </div>
+                </div>
+              </div>
+              <div class="card">
+                <div class="card-dot"></div>
+                <div>
+                  <div class="card-title">Refund</div>
+                  <div class="card-desc">
+                    Memproses pengembalian dana atau refund.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <div class="divider"></div>
+
+        <!-- ════════════════════
+         2. MANAGEMENT
+    ═════════════════════ -->
+        <section class="section" id="sec-mgmt">
+          <div class="section-header">
+            <div class="section-icon hijau">⚙️</div>
+            <div>
+              <div class="section-title">Menu Management</div>
+              <div class="section-desc">
+                Modul untuk mengelola data pendukung (kavling, notaris, bank)
+                dan memantau log sistem.
+              </div>
+            </div>
+          </div>
+          <!-- 2.1 Kavling -->
+          <div class="submenu-block" id="mgmt-kavling">
+            <div class="submenu-label">
+              <span class="submenu-num hijau">1</span> Kavling
+            </div>
+            <div class="cards-grid">
+              <div class="card hijau">
+                <div class="card-dot hijau"></div>
+                <div>
+                  <div class="card-title">Management Kavling</div>
+                  <div class="card-desc">
+                    Membuat kavling baru, edit kavling, atau hapus kavling.
+                  </div>
+                </div>
+              </div>
+              <div class="card hijau">
+                <div class="card-dot hijau"></div>
+                <div>
+                  <div class="card-title">Upload PBG</div>
+                  <div class="card-desc">Mengunggah file PBG kavling.</div>
+                </div>
+              </div>
+              <div class="card hijau">
+                <div class="card-dot hijau"></div>
+                <div>
+                  <div class="card-title">Upload Sertifikat</div>
+                  <div class="card-desc">
+                    Mengunggah file sertifikat kavling.
+                  </div>
+                </div>
+              </div>
+              <div class="card hijau">
+                <div class="card-dot hijau"></div>
+                <div>
+                  <div class="card-title">Upload NOP PBB</div>
+                  <div class="card-desc">Mengunggah dokumen NOP PBB.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- 2.2 Notaris -->
+          <div class="submenu-block" id="mgmt-notaris">
+            <div class="submenu-label">
+              <span class="submenu-num hijau">2</span> Notaris
+            </div>
+            <div class="cards-grid">
+              <div class="card hijau">
+                <div class="card-dot hijau"></div>
+                <div>
+                  <div class="card-title">Management Notaris</div>
+                  <div class="card-desc">
+                    Membuat, edit, dan hapus data notaris.
+                  </div>
+                </div>
+              </div>
+              <div class="card hijau">
+                <div class="card-dot hijau"></div>
+                <div>
+                  <div class="card-title">Lihat Penjualan</div>
+                  <div class="card-desc">
+                    Melihat penjualan yang dihandle notaris (klik ikon mata).
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- 2.3 Bank -->
+          <div class="submenu-block" id="mgmt-bank">
+            <div class="submenu-label">
+              <span class="submenu-num hijau">3</span> Bank
+            </div>
+            <div class="cards-grid">
+              <div class="card hijau">
+                <div class="card-dot hijau"></div>
+                <div>
+                  <div class="card-title">Management Bank</div>
+                  <div class="card-desc">
+                    Membuat, edit, dan hapus data bank.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- 2.4 Audit Log -->
+          <div class="submenu-block" id="mgmt-audit">
+            <div class="submenu-label">
+              <span class="submenu-num hijau">4</span> Audit Log
+            </div>
+            <div class="cards-grid">
+              <div class="card hijau">
+                <div class="card-dot hijau"></div>
+                <div>
+                  <div class="card-title">History Operasi</div>
+                  <div class="card-desc">
+                    Melihat history semua aktivitas terkait penjualan, membuat
+                    penjualan, mengedit penjualan, dll.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <div class="divider"></div>
+
+        <!-- ════════════════════
+         3. CUSTOMER
+    ═════════════════════ -->
+        <section class="section" id="sec-customer">
+          <div class="section-header">
+            <div class="section-icon ungu">👥</div>
+            <div>
+              <div class="section-title">Menu Customer</div>
+              <div class="section-desc">
+                Modul untuk mengelola identitas, kelengkapan administrasi,
+                rincian kavling, dan pembayaran customer.
+              </div>
+            </div>
+          </div>
+          <!-- 3.1 Data Sosial -->
+          <div class="submenu-block" id="cust-sosial">
+            <div class="submenu-label">
+              <span class="submenu-num ungu">1</span> Data Sosial
+            </div>
+            <div class="cards-grid">
+              <div class="card ungu">
+                <div class="card-dot ungu"></div>
+                <div>
+                  <div class="card-title">Management Customer</div>
+                  <div class="card-desc">
+                    Membuat, edit, dan hapus data customer.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- 3.2 Administrasi -->
+          <div class="submenu-block" id="cust-adm">
+            <div class="submenu-label">
+              <span class="submenu-num ungu">2</span> Administrasi
+            </div>
+            <div class="cards-grid">
+              <div class="card ungu">
+                <div class="card-dot ungu"></div>
+                <div>
+                  <div class="card-title">Upload File Administrasi</div>
+                  <div class="card-desc">
+                    Upload file data administrasi customer seperti NPWP, KTP,
+                    dan lainnya.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- 3.3 Kavling -->
+          <div class="submenu-block" id="cust-kavling">
+            <div class="submenu-label">
+              <span class="submenu-num ungu">3</span> Kavling
+            </div>
+            <div
+              class="info-box"
+              style="
+                background: var(--ungu-latar);
+                border-color: var(--ungu-border);
+                margin-bottom: 12px;
+              "
+            >
+              Mengisi data lengkap kavling yang sudah dibeli customer, meliputi:
+            </div>
+            <div class="cards-grid">
+              <div class="card ungu">
+                <div class="card-dot ungu"></div>
+                <div>
+                  <div class="card-title">Info Dasar</div>
+                </div>
+              </div>
+              <div class="card ungu">
+                <div class="card-dot ungu"></div>
+                <div>
+                  <div class="card-title">Harga Jual & Nilai Rumah</div>
+                </div>
+              </div>
+              <div class="card ungu">
+                <div class="card-dot ungu"></div>
+                <div>
+                  <div class="card-title">Pajak</div>
+                </div>
+              </div>
+              <div class="card ungu">
+                <div class="card-dot ungu"></div>
+                <div>
+                  <div class="card-title">Keperluan AJB</div>
+                  <div class="card-desc">Biaya AJB, BPHTB, dll.</div>
+                </div>
+              </div>
+              <div class="card ungu">
+                <div class="card-dot ungu"></div>
+                <div>
+                  <div class="card-title">Notaris</div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- 3.4 Pembayaran -->
+          <div class="submenu-block" id="cust-bayar">
+            <div class="submenu-label">
+              <span class="submenu-num ungu">4</span> Pembayaran
+            </div>
+            <div class="cards-grid">
+              <div class="card ungu">
+                <div class="card-dot ungu"></div>
+                <div>
+                  <div class="card-title">Kelola Tagihan & Pembayaran</div>
+                  <div class="card-desc">
+                    Membuat tagihan (contoh: cicilan ke-3), upload bukti
+                    pembayaran, beserta invoice dan kwitansi.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+        <div class="divider"></div>
+
+        <!-- ════════════════════
+         4. MARKETING
+    ═════════════════════ -->
+        <section class="section" id="sec-mkt">
+          <div class="section-header">
+            <div class="section-icon kuning">📣</div>
+            <div>
+              <div class="section-title">Menu Marketing</div>
+              <div class="section-desc">Modul untuk manajemen tim agent.</div>
+            </div>
+          </div>
+          <!-- 4.1 Agents -->
+          <div class="submenu-block" id="mkt-agents">
+            <div class="submenu-label">
+              <span class="submenu-num kuning">1</span> Agents
+            </div>
+            <div class="cards-grid">
+              <div class="card kuning">
+                <div class="card-dot kuning"></div>
+                <div>
+                  <div class="card-title">Management Agent</div>
+                  <div class="card-desc">
+                    Mengelola data agent dan melihat riwayat penjualan agent.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+    <!-- Mobile Toggle -->
+    <button
+      class="mob-toggle"
+      id="mobBtn"
+      onclick="toggleSidebar()"
+      title="Buka Menu"
+    >
+      ☰
+    </button>
+    <script>
+      function toggleNav(btn, subId, secId) {
+        const allBtns = document.querySelectorAll(".nav-group-btn");
+        const allSubs = document.querySelectorAll(".nav-sub");
+        const sub = document.getElementById(subId);
+        allBtns.forEach((b) => b.classList.remove("active"));
+        allSubs.forEach((s) => {
+          if (s.id !== subId) s.classList.remove("open");
+        });
+        btn.classList.toggle("active");
+        sub.classList.toggle("open");
+        const sec = document.getElementById(secId);
+        if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+        const labels = {
+          "sec-dash": "Dashboard",
+          "sec-penjualan": "Menu Penjualan",
+          "sec-mgmt": "Menu Management",
+          "sec-customer": "Menu Customer",
+          "sec-mkt": "Menu Marketing",
+        };
+        document.getElementById("crumb").textContent = labels[secId] || "";
+      }
+      function toggleSidebar() {
+        const sb = document.getElementById("sidebar");
+        sb.classList.toggle("open");
+      }
+      const anchors = document.querySelectorAll("[id]");
+      const subLinks = document.querySelectorAll(".nav-sub a");
+      window.addEventListener("scroll", () => {
+        let current = "";
+        anchors.forEach((el) => {
+          if (el.getBoundingClientRect().top <= 120) current = el.id;
+        });
+        subLinks.forEach((a) => {
+          a.classList.remove("active-sub");
+          if (a.getAttribute("href") === "#" + current)
+            a.classList.add("active-sub");
+        });
+      });
+    </script>
+  </body>
+</html>
